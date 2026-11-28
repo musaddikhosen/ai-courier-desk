@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AI Courier Desk — Production</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brandmark">BC</div>
+      <div><div class="brand">AI Courier Desk</div><div class="muted tiny">Gemini × CarryBee · EdgeOne workspace</div></div>
+      <span class="sandbox-pill">PRODUCTION MODE</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">COURIER WORKFLOW AUTOMATION</p>
+          <h1>অর্ডার টেক্সট থেকে<br><span>কুরিয়ার বুকিং</span></h1>
+          <p class="hero-copy">কাস্টমারের লেখা পেস্ট করো, Gemini দিয়ে তথ্য সাজাও, নিজে যাচাই করে CarryBee-এ বুক করো।</p>
+        </div>
+        <div class="hero-icon">✦</div>
+      </section>
+
+      <div id="notice" class="notice hidden" role="status"></div>
+
+      <section class="panel">
+        <div class="section-head"><div><span class="step">01</span><h2>Raw order message</h2></div><span class="tag">INPUT</span></div>
+        <textarea id="rawText" rows="5" placeholder="উদাহরণ: নাম সুমন, ফোন 017XXXXXXXX, ঠিকানা বাড়ি ১২, রোড ৩, মিরপুর, ঢাকা। পণ্য: ব্লুটুথ হেডফোন ১টি। ক্যাশ অন ডেলিভারি ১৫০০ টাকা।"></textarea>
+        <div class="actions">
+          <button id="parseBtn" class="primary">✦ Gemini দিয়ে সাজাও</button>
+          <span class="hint">AI শুধু তথ্য সাজাবে; নিজে থেকে বুক করবে না।</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><span class="step">02</span><h2>যাচাই করা অর্ডার</h2></div><span class="tag">EDITABLE</span></div>
+        <div class="form-grid">
+          <label>Customer name<input id="recipient_name" placeholder="Customer name"></label>
+          <label>Phone<input id="recipient_phone" placeholder="01XXXXXXXXX"></label>
+          <label class="full">Full delivery address<textarea id="recipient_address" rows="2" placeholder="House, road, area, city"></textarea></label>
+          <label>COD amount (৳)<input id="collectable_amount" type="number" min="0" value="0"></label>
+          <label>Item weight (grams)<input id="item_weight" type="number" min="1" max="25000" value="500"></label>
+          <label>Quantity<input id="item_quantity" type="number" min="1" max="200" value="1"></label>
+          <label>Product description<input id="product_description" placeholder="Product details"></label>
+          <label>City ID (optional)<input id="city_id" type="number" placeholder="CarryBee city ID"></label>
+          <label>Zone ID (optional)<input id="zone_id" type="number" placeholder="CarryBee zone ID"></label>
+          <label>Area ID (optional)<input id="area_id" type="number" placeholder="CarryBee area ID"></label>
+          <label>Delivery type<select id="delivery_type"><option value="1">Normal</option><option value="2">Express</option></select></label>
+          <label>Product type<select id="product_type"><option value="1">Parcel</option><option value="2">Book</option><option value="3">Document</option></select></label>
+          <label>Pickup store<select id="store_id"><option value="">Load stores first</option></select></label>
+          <label>Special instruction<input id="special_instruction" placeholder="Optional"></label>
+        </div>
+        <div class="actions wrap">
+          <button id="storesBtn" class="secondary">↻ Pickup stores আনো</button>
+          <button id="resolveBtn" class="secondary">⌖ Address resolve</button>
+          <button id="bookBtn" class="book">✓ Production-এ বুক করো</button>
+        </div>
+        <p class="hint">Booking-এর আগে সব field যাচাই করো। CarryBee Production credentials না থাকলে booking request চলবে না।</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><span class="step">03</span><h2>Booking result</h2></div><span class="tag">RESPONSE</span></div>
+        <pre id="result" class="result">এখানে API response দেখা যাবে।</pre>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><span class="step">04</span><h2>Shipment tracking</h2></div><span class="tag">TRACK</span></div>
+        <div class="track-row"><input id="trackingId" placeholder="CarryBee consignment ID"><button id="trackBtn" class="secondary">Track shipment</button></div>
+      </section>
+    </main>
+    <footer>Learning project · EdgeOne Edge Functions · Gemini REST API · CarryBee Production</footer>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
